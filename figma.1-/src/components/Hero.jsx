@@ -1,4 +1,6 @@
+
 import heroImage from "../assets/hero bg(2).png";
+
 export default function Hero() {
   return (
     <section className="w-full bg-white overflow-hidden">
@@ -43,7 +45,7 @@ export default function Hero() {
               </button>
 
               <button className="flex items-center gap-2 text-[13px] text-[#193449]">
-                <span className="w-6 h-6 rounded-full border border-[#193449] flex items-center justify-center text-[9px]">
+                <span className="w-6 h-6 rounded-full bg-white border border-[#193449] flex items-center justify-center text-[9px] text-[#193449]">
                   ▶
                 </span>
                 View Demo
@@ -57,11 +59,10 @@ export default function Hero() {
           <div className="flex justify-center items-center w-full">
 
             <img
-  src={heroImage}
-  alt="Laundry Dashboard"
-  className="w-full max-w-[600px] h-auto object-contain"
-/>
-            
+              src={heroImage}
+              alt="Laundry Dashboard"
+              className="w-full max-w-[600px] h-auto object-contain"
+            />
 
           </div>
 
