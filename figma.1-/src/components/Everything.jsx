@@ -12,9 +12,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 
-
 export default function Everything() {
-
   const cards = [
     {
       icon: ClipboardCheck,
@@ -73,17 +71,17 @@ export default function Everything() {
   ];
 
   return (
-    <main className="w-full min-h-screen overflow-hidden">
+    <main className="w-full overflow-hidden">
 
       {/* TOP BLUE SECTION */}
-
       <section className="w-full bg-[#29ADD0]">
 
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10 pt-8 pb-10">
+        <div className="max-w-[1200px] mx-auto px-7 md:px-10 pt-9 pb-10">
 
-          <div className="flex flex-col md:flex-row justify-between items-start gap-5">
+          {/* HEADING AND DESCRIPTION */}
+          <div className="flex justify-between items-start gap-4">
 
-            <h1 className="text-white text-[22px] leading-[1.15] font-semibold">
+            <h1 className="text-white text-[20px] md:text-[22px] leading-[1.2] font-semibold">
               Everything You
               <br />
               Need to Keep Your
@@ -93,72 +91,96 @@ export default function Everything() {
               </span>
             </h1>
 
-            <p className="text-white/75 text-[10px] leading-[1.6] max-w-[250px] md:text-right mt-3">
-              From the first order to final delivery, LaundryBin
-              brings your entire laundry operation together in
-              one simple, connected platform.
+            <p className="text-white/75 text-[9px] md:text-[10px] leading-[1.6] max-w-[250px] text-right mt-3">
+              From the first order to final delivery, LaundryBin brings
+              your entire laundry operation together in one simple,
+              connected platform.
             </p>
 
           </div>
 
-          {/* THREE WHITE CARDS */}
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-8">
+          {/* THREE CARDS */}
+          <div className="grid grid-cols-3 gap-3 mx-4 mt-8">
 
             {cards.map((card, index) => {
-
               const Icon = card.icon;
 
               return (
                 <div
                   key={index}
-                  className="bg-white rounded-[20px] min-h-[152px] px-5 py-5 flex flex-col items-center justify-center text-center"
+                  className="bg-white rounded-[20px] h-[153px] px-2 sm:px-4 py-4 flex flex-col items-center justify-center text-center"
                 >
 
-                  <div className="w-11 h-11 rounded-full bg-[#EFFBFD] flex items-center justify-center mb-3">
-                    <Icon
-                      size={19}
-                      strokeWidth={2}
-                      className="text-[#29ADD0]"
-                    />
-                  </div>
+                  {/* FIRST AND THIRD CARD ICON */}
+                  {index !== 1 && (
+                    <div className="w-11 h-11 rounded-full bg-[#EFFBFD] flex items-center justify-center mb-3">
+                      <Icon
+                        size={18}
+                        strokeWidth={2}
+                        className="text-[#29ADD0]"
+                      />
+                    </div>
+                  )}
 
-                  <h3 className="text-[13px] font-semibold text-[#172D43]">
+                  <h3 className="text-[10px] sm:text-[13px] font-semibold text-[#172D43]">
                     {card.title}
                   </h3>
 
-                  <p className="text-[9px] leading-[1.5] text-gray-400 max-w-[175px] mt-2">
+                  <p className="text-[8px] sm:text-[9px] leading-[1.5] text-gray-400 max-w-[175px] mt-2">
                     {card.description}
                   </p>
 
+                  {/* SECOND CARD ICON AT BOTTOM */}
+                  {index === 1 && (
+                    <div className="w-11 h-11 rounded-full bg-[#EFFBFD] flex items-center justify-center mt-3">
+                      <Icon
+                        size={18}
+                        strokeWidth={2}
+                        className="text-[#29ADD0]"
+                      />
+                    </div>
+                  )}
+
                 </div>
               );
-
             })}
 
           </div>
 
         </div>
-
       </section>
 
       {/* BOTTOM LIGHT SECTION */}
-
       <section className="w-full bg-[#F4FDFD]">
 
         <div className="max-w-[1200px] mx-auto px-5 pt-4 pb-0">
 
+          {/* SECTION HEADING */}
+          <div className="text-center mb-5">
+
+            <h2 className="text-[20px] md:text-[22px] font-bold leading-[1.15] text-[#192F45]">
+              Everything You Need to Run Your
+              <br />
+              <span className="text-[#39B5CC]">
+                Laundry Business Better
+              </span>
+            </h2>
+
+            <p className="text-[10px] text-[#999999] leading-[1.5] mt-2">
+              LaundryBin brings your everyday operations together in one
+              <br className="hidden md:block" />
+              simple, connected platform.
+            </p>
+
+          </div>
 
           {/* FEATURES SECTION */}
-
           <div className="grid grid-cols-1 md:grid-cols-[1fr_1.35fr_1fr] items-center gap-3 mt-5">
 
-            {/* LEFT SIDE */}
-
+            {/* LEFT FEATURES */}
             <div className="flex flex-col gap-5">
 
               {leftFeatures.map((item, index) => {
-
                 const Icon = item.icon;
 
                 return (
@@ -166,9 +188,7 @@ export default function Everything() {
                     key={index}
                     className="flex items-center justify-end gap-3"
                   >
-
                     <div className="text-right">
-
                       <h3 className="text-[10px] font-semibold text-[#172D43]">
                         {item.title}
                       </h3>
@@ -176,42 +196,35 @@ export default function Everything() {
                       <p className="text-[9px] leading-[1.4] text-gray-400 max-w-[145px]">
                         {item.description}
                       </p>
-
                     </div>
 
                     <div className="min-w-[45px] h-[45px] rounded-full bg-[#EAF9FC] flex items-center justify-center">
-
                       <Icon
                         size={19}
                         className="text-[#29ADD0]"
                       />
-
                     </div>
-
                   </div>
                 );
-
               })}
 
             </div>
 
             {/* CENTER IMAGE */}
-
             <div className="w-full flex justify-center items-end min-h-[300px]">
 
               <img
-  src={laundry}
-  alt="LaundryBin Laundry Management"
-  className="w-full max-w-[370px] h-[420px] object-contain object-bottom"
-/>
+                src={laundry}
+                alt="LaundryBin Laundry Management"
+                className="w-full max-w-[370px] h-[420px] object-contain object-bottom"
+              />
+
             </div>
 
-            {/* RIGHT SIDE */}
-
+            {/* RIGHT FEATURES */}
             <div className="flex flex-col gap-5">
 
               {rightFeatures.map((item, index) => {
-
                 const Icon = item.icon;
 
                 return (
@@ -219,18 +232,14 @@ export default function Everything() {
                     key={index}
                     className="flex items-center justify-start gap-3"
                   >
-
                     <div className="min-w-[45px] h-[45px] rounded-full bg-[#EAF9FC] flex items-center justify-center">
-
                       <Icon
                         size={19}
                         className="text-[#29ADD0]"
                       />
-
                     </div>
 
                     <div>
-
                       <h3 className="text-[10px] font-semibold text-[#172D43]">
                         {item.title}
                       </h3>
@@ -238,12 +247,9 @@ export default function Everything() {
                       <p className="text-[9px] leading-[1.4] text-gray-400 max-w-[145px]">
                         {item.description}
                       </p>
-
                     </div>
-
                   </div>
                 );
-
               })}
 
             </div>
@@ -251,7 +257,6 @@ export default function Everything() {
           </div>
 
         </div>
-
       </section>
 
     </main>
